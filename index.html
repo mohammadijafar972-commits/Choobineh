@@ -50,7 +50,7 @@ footer p{margin:5px;color:#d9cec4}
 <nav class="navbar">
 <div class="logo">🪵 چوبینه</div>
 <div class="nav-links"><a href="#home">خانه</a><a href="#products">محصولات</a><a href="#about">درباره ما</a><a href="#contact">تماس</a></div>
-<button class="lang-btn" onclick="toggleLanguage()">EN</button>
+<button class="lang-btn" id="langBtn" onclick="toggleLanguage()">EN</button>
 </nav>
 <div class="hero-content">
 <p class="eyebrow">HANDMADE • ANTIQUE • WOOD</p>
@@ -114,6 +114,98 @@ document.getElementById("modal").classList.add("show");
 }
 function closeProduct(e){if(!e||e.target.id==="modal"||e.target.classList.contains("close"))document.getElementById("modal").classList.remove("show");}
 document.getElementById("year").textContent=new Date().getFullYear();
-function toggleLanguage(){alert("نسخه انگلیسی را در مرحله بعد کامل می‌کنیم.");}
+let lang = localStorage.getItem("choobinehLang") || "fa";
+
+function toggleLanguage(){
+  lang = lang === "fa" ? "en" : "fa";
+  localStorage.setItem("choobinehLang", lang);
+  applyLanguage();
+}
+
+function applyLanguage(){
+  const en = lang === "en";
+  document.documentElement.lang = en ? "en" : "fa";
+  document.documentElement.dir = en ? "ltr" : "rtl";
+  document.getElementById("langBtn").textContent = en ? "FA" : "EN";
+
+  const nav = document.querySelectorAll(".nav-links a");
+  nav[0].textContent = en ? "Home" : "خانه";
+  nav[1].textContent = en ? "Products" : "محصولات";
+  nav[2].textContent = en ? "About Us" : "درباره ما";
+  nav[3].textContent = en ? "Contact" : "تماس";
+
+  document.querySelector(".logo").textContent = en ? "🪵 Choobineh" : "🪵 چوبینه";
+  document.querySelector(".hero h1").textContent = en ? "The beauty of wood, made to last" : "زیبایی چوب، برای سال‌های ماندگار";
+  document.querySelector(".hero-content > p:not(.eyebrow)").textContent =
+    en ? "Handmade and antique wooden products with unique designs for your home and gifts."
+       : "محصولات چوبی دست‌ساز و آنتیک با طراحی خاص، مناسب خانه و هدیه.";
+  document.querySelector(".hero-content .primary-btn").textContent = en ? "View Products" : "دیدن محصولات";
+
+  const titles = document.querySelectorAll(".section-title");
+  titles[0].querySelector("span").textContent = en ? "Our Products" : "محصولات ما";
+  titles[0].querySelector("h2").textContent = en ? "Our Real Products" : "محصولات واقعی ما";
+  titles[0].querySelector("p").textContent = en ? "Tap details to learn more about each product." : "برای دیدن جزئیات هر محصول روی «جزئیات» بزنید.";
+
+  const cards = document.querySelectorAll(".card");
+  cards[0].querySelector("h3").textContent = en ? "Elegant Wooden Frame" : "قاب چوبی نفیس";
+  cards[0].querySelector("p").textContent = en ? "Handmade frame with a traditional and elegant design." : "قاب دست‌ساز با طراحی سنتی و اصیل.";
+  cards[0].querySelector("strong").textContent = en ? "Price: Negotiable" : "قیمت: قابل مذاکره";
+  cards[0].querySelector(".details-btn").textContent = en ? "View Details" : "مشاهده جزئیات";
+  cards[0].querySelector(".order-btn:last-child").textContent = en ? "Order on WhatsApp" : "سفارش در واتساپ";
+
+  cards[1].querySelector("h3").textContent = en ? "Handmade Wooden Box" : "جعبه چوبی دست‌ساز";
+  cards[1].querySelector("p").textContent = en ? "Organized compartments for jewelry and small items." : "چندین بخش برای نگهداری زیورآلات و لوازم کوچک.";
+  cards[1].querySelector("strong").textContent = en ? "Price: Negotiable" : "قیمت: قابل مذاکره";
+  cards[1].querySelector(".details-btn").textContent = en ? "View Details" : "مشاهده جزئیات";
+  cards[1].querySelector(".order-btn:last-child").textContent = en ? "Order on WhatsApp" : "سفارش در واتساپ";
+
+  cards[2].querySelector("h3").textContent = en ? "Antique Wooden Bed" : "تخت خواب چوبی";
+  cards[2].querySelector("p").textContent = en ? "Traditional antique design for a warm and unique room." : "طراحی سنتی و آنتیک برای اتاقی گرم و متفاوت.";
+  cards[2].querySelector("strong").textContent = en ? "Price: Negotiable" : "قیمت: قابل مذاکره";
+  cards[2].querySelector(".order-btn").textContent = en ? "Ask & Order" : "استعلام و سفارش";
+
+  document.querySelector("#about .section-label").textContent = en ? "About Us" : "درباره ما";
+  document.querySelector("#about h2").textContent = en ? "A piece of wood, a story" : "یک تکه چوب، یک داستان";
+  document.querySelector("#about p").textContent = en ? "Handmade and antique wooden products inspired by traditional art and modern design." : "محصولات چوبی دست‌ساز و آنتیک با الهام از هنر سنتی و طراحی امروزی.";
+
+  const about = document.querySelectorAll(".about-box b");
+  about[0].textContent = en ? "Quality wood" : "چوب باکیفیت";
+  about[1].textContent = en ? "Handmade" : "دست‌ساز";
+  about[2].textContent = en ? "Ready for global sales" : "آماده توسعه جهانی";
+
+  document.querySelector("#contact .section-title span").textContent = en ? "Contact Us" : "تماس با ما";
+  document.querySelector("#contact h2").textContent = en ? "Message us to order" : "برای سفارش پیام بدهید";
+  document.querySelector("#contact .section-title p").textContent = en ? "Ask about prices, more photos and orders." : "برای قیمت، عکس بیشتر و سفارش با ما تماس بگیرید.";
+  document.querySelector("#contact .primary-btn").textContent = en ? "💬 Message on WhatsApp" : "💬 پیام در واتساپ";
+
+  document.querySelector("footer strong").textContent = en ? "🪵 Choobineh" : "🪵 چوبینه";
+  const fp = document.querySelectorAll("footer p");
+  fp[0].textContent = en ? "Handmade and antique wooden products" : "فروش محصولات چوبی دست‌ساز و آنتیک";
+  fp[1].textContent = "WhatsApp: +93 775 516 8247";
+  fp[2].innerHTML = '© <span id="year"></span> ' + (en ? "All rights reserved." : "تمامی حقوق محفوظ است.");
+  document.getElementById("year").textContent = new Date().getFullYear();
+}
+
+const oldOpenProduct = openProduct;
+openProduct = function(id){
+  const en = lang === "en";
+  const p = products[id];
+  const name = en
+    ? (id === "frame" ? "Elegant Wooden Frame" : "Handmade Wooden Box")
+    : (id === "frame" ? "قاب چوبی نفیس" : "جعبه چوبی دست‌ساز");
+  const desc = en
+    ? (id === "frame" ? "Handmade wooden frame with a traditional and elegant design, perfect for home, office and gifts." : "Beautiful handmade wooden box with organized compartments for jewelry, watches, rings and small items.")
+    : (id === "frame" ? "قاب دست‌ساز با طراحی سنتی و اصیل؛ مناسب دکوراسیون منزل، محل کار و هدیه." : "جعبه چوبی زیبا با بخش‌بندی منظم؛ مناسب زیورآلات، ساعت، انگشتر و لوازم کوچک.");
+  const size = en ? (id === "frame" ? "60 × 100 cm" : "Custom size available") : (id === "frame" ? "60 × 100 سانتی‌متر" : "قابل تعیین بر اساس سفارش");
+  const material = en ? "Natural wood" : "چوب طبیعی";
+  const price = en ? "Negotiable" : "قابل مذاکره";
+  document.getElementById("detail").innerHTML =
+    `<img src="${p.img}" alt="${name}"><div class="detail-info"><h2>${name}</h2><p>${desc}</p>
+    <div class="specs"><p><b>${en?"Material":"جنس"}:</b> ${material}</p><p><b>${en?"Size":"ابعاد"}:</b> ${size}</p><p><b>${en?"Price":"قیمت"}:</b> ${price}</p></div>
+    <a class="order-btn" target="_blank" href="https://wa.me/937755168247?text=${encodeURIComponent((en?"Hello, I want information about ":"سلام، درباره ") + name)}">💬 ${en?"Order & Ask on WhatsApp":"سفارش و پرسش در واتساپ"}</a></div>`;
+  document.getElementById("modal").classList.add("show");
+};
+
+applyLanguage();
 </script>
 </body></html>
